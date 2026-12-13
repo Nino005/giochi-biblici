@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#263b32"><title>Tesori della Bibbia</title>
+<style>
+:root{--forest:#263b32;--green:#466653;--sage:#e5ece1;--cream:#f7f4eb;--paper:#fffdf7;--gold:#c49a52;--ink:#26312b;--muted:#758078;--line:#e6e5da;--red:#a84e43}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,serif}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1100px;margin:auto;padding:0 22px}
+header{background:var(--forest);color:white;padding:17px 0;border-bottom:4px solid var(--gold)}.nav{display:flex;justify-content:space-between;align-items:center}.brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:bold}.mark{width:40px;height:40px;border:1px solid #c9ad75;border-radius:50%;display:grid;place-items:center;color:#e5c987;font-size:23px}.nav small{font:10px Arial;letter-spacing:1.6px;color:#d4dfd6}
+.hero{padding:42px 0 28px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}.eyebrow{font:700 11px Arial;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}h1{font-size:clamp(38px,6vw,60px);line-height:1.02;font-weight:normal;color:var(--forest);margin:12px 0}p{font:14px/1.65 Arial,sans-serif;color:var(--muted)}.heroart{height:210px;border-radius:18px;background:linear-gradient(145deg,#d9e3d6,#f0e7d2);display:grid;place-items:center;font-size:90px;color:#60755f}.heroart span{filter:drop-shadow(0 10px 10px #455b4430)}
+h2{font-weight:normal;color:var(--forest);font-size:28px;margin:12px 0 6px}.sub{margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.tile{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:18px;text-align:left;min-height:145px;transition:.18s}.tile:hover{transform:translateY(-2px);border-color:#b9c8b7}.tile .emoji{font-size:26px}.tile h3{font-size:18px;font-weight:normal;color:var(--forest);margin:10px 0 5px}.tile p{font-size:12px;margin:0}
+.panel{display:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,32px);margin:20px 0 40px}.panel.active{display:block}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.between{justify-content:space-between}.pill{font:700 10px Arial;letter-spacing:1px;text-transform:uppercase;background:var(--sage);color:var(--green);padding:8px 11px;border-radius:30px}
+.btn{border:0;border-radius:28px;background:var(--forest);color:white;padding:12px 19px;font:700 13px Arial}.btn:hover{background:var(--green)}.btn.alt{background:transparent;color:var(--forest);border:1px solid var(--line)}.btn:disabled{opacity:.35;cursor:not-allowed}
+input,select{border:1px solid var(--line);border-radius:9px;padding:12px;background:white;color:var(--ink);width:100%;font:14px Arial}.field{display:grid;gap:6px;min-width:0}.field label{font:700 11px Arial;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}.settings{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}.notice{background:#f2f0e6;border-radius:10px;padding:13px;font:13px/1.55 Arial;color:#667168;margin:14px 0}.question{font-size:clamp(22px,3vw,30px);line-height:1.3;color:var(--forest);margin:24px 0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{border:1px solid var(--line);background:#fff;border-radius:9px;padding:14px;text-align:left;font:14px Arial}.answer:hover:not(:disabled){border-color:var(--green)}.answer.correct{background:#e5f0e3;border-color:#6e9a70}.answer.wrong{background:#f8e9e5;border-color:#c77a6d}.feedback{display:none;background:#f2f0e6;padding:14px;border-radius:9px;font:13px/1.6 Arial;margin-top:15px}.feedback.show{display:block}.progress{height:6px;background:#e9e9df;border-radius:9px;margin:20px 0;overflow:hidden}.bar{height:100%;width:0;background:var(--gold);transition:.2s}
+.list{display:grid;gap:8px;margin:15px 0}.player{display:flex;justify-content:space-between;padding:10px 12px;background:#f5f3ea;border-radius:8px;font:13px Arial}.code{font:bold 30px Arial;letter-spacing:5px;color:var(--forest);padding:8px 0}.muted{color:var(--muted);font:13px Arial}.hidden{display:none!important}.bigscore{text-align:center;font-size:58px;color:var(--gold)}footer{background:#e9e8dd;padding:23px 0;font:12px/1.6 Arial;color:#737b72;margin-top:50px}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.heroart{height:140px}.grid{grid-template-columns:1fr 1fr}.answers{grid-template-columns:1fr}.settings{grid-template-columns:1fr}.nav small{display:none}}
+@media(max-width:440px){.grid{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div class="shell nav"><div class="brand"><div class="mark">✦</div>Tesori della Bibbia</div><small>CONOSCI · RICORDA · IMPARA</small></div></header>
+<div class="shell">
+<section class="hero"><div><div class="eyebrow">Una sfida nelle Scritture</div><h1>La Bibbia,<br>da vivere insieme.</h1><p>Gioca da solo o sfida amici e familiari da dispositivi diversi. Ogni partita è diversa: scegli la modalità, il livello e quante domande affrontare.</p></div><div class="heroart"><span>📖</span></div></section>
+<div id="home">
+<h2>Scegli come giocare</h2><p class="sub">Seleziona un'attività. In multiplayer, tutti partecipano alla stessa partita in tempo reale.</p>
+<div class="grid">
+<button class="tile" onclick="setup('quiz')"><div class="emoji">🧠</div><h3>Quiz biblico</h3><p>Domande a risposta multipla su racconti, persone e insegnamenti.</p></button>
+<button class="tile" onclick="setup('who')"><div class="emoji">🕯️</div><h3>Chi sono?</h3><p>Indovina il personaggio grazie a indizi progressivi.</p></button>
+<button class="tile" onclick="setup('truefalse')"><div class="emoji">⚖️</div><h3>Vero o falso</h3><p>Valuta affermazioni bibliche prima che scada il tempo.</p></button>
+<button class="tile" onclick="setup('scripture')"><div class="emoji">📜</div><h3>Trova la Scrittura</h3><p>Abbina un insegnamento al riferimento biblico corretto.</p></button>
+<button class="tile" onclick="setup('order')"><div class="emoji">⌛</div><h3>Metti in ordine</h3><p>Riconosci la successione di avvenimenti biblici.</p></button>
+<button class="tile" onclick="setup('duel')"><div class="emoji">⚔️</div><h3>Duello biblico</h3><p>Una sfida rapida testa a testa, a turni di domanda.</p></button>
+</div></div>
+<section class="panel" id="setup">
+<div class="row between"><span class="pill">Impostazioni partita</span><button class="btn alt" onclick="home()">← Indietro</button></div>
+<h2 id="modeTitle">Quiz biblico</h2><p class="sub" id="modeDesc">Personalizza la tua partita.</p>
+<div class="settings">
+<div class="field"><label>Modalità</label><select id="playMode"><option value="multi">Multiplayer online</option><option value="solo">Gioca da solo</option></select></div>
+<div class="field"><label>Difficoltà</label><select id="difficulty"><option value="all">Mista</option><option value="easy">Facile</option><option value="medium">Media</option><option value="hard">Difficile</option></select></div>
+<div class="field"><label>Numero domande</label><select id="amount"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option><option>50</option></select></div>
+<div class="field"><label>Tempo per domanda</label><select id="seconds"><option value="15">15 secondi</option><option value="20" selected>20 secondi</option><option value="30">30 secondi</option><option value="45">45 secondi</option></select></div>
+</div>
+<div id="roomFields"><div class="settings"><div class="field"><label>Il tuo nickname</label><input id="nickname" maxlength="16" placeholder="Es. Davide"></div><div class="field"><label>Codice stanza (per unirti)</label><input id="joinCode" maxlength="6" placeholder="Lascia vuoto per crearla"></div></div><div class="notice">Per giocare online da dispositivi diversi, configura Firebase una sola volta nel file seguendo le istruzioni incluse nello ZIP. Puoi anche provare subito la modalità singola senza configurazione.</div></div>
+<button class="btn" id="startBtn" onclick="begin()">Continua</button>
+</section>
+<section class="panel" id="lobby">
+<div class="row between"><span class="pill">Sala d'attesa</span><button class="btn alt" onclick="leaveRoom()">Esci</button></div>
+<h2>La partita sta per iniziare</h2><p class="muted">Condividi questo codice con gli altri partecipanti.</p><div class="code" id="roomCode">------</div><button class="btn alt" onclick="copyCode()">Copia codice</button><div class="list" id="players"></div><p class="muted" id="lobbyStatus">In attesa dei giocatori…</p><button class="btn" id="hostStart" onclick="hostStart()">Avvia partita</button>
+</section>
+<section class="panel" id="game">
+<div class="row between"><span class="pill" id="gameMode">Quiz</span><span class="pill" id="qCount">Domanda 1/10</span></div><div class="progress"><div class="bar" id="bar"></div></div>
+<div class="row between"><span class="muted" id="timerLabel">Tempo: 20s</span><span class="muted" id="liveScore">Punteggio: 0</span></div>
+<h2 class="question" id="question">Domanda</h2><div class="answers" id="answers"></div><div class="feedback" id="feedback"></div>
+<div class="row between" style="margin-top:20px"><button class="btn alt" onclick="home()">Esci</button><button class="btn" id="nextBtn" onclick="advance()" disabled>Continua</button></div>
+</section>
+<section class="panel" id="results"><span class="pill">Risultati</span><h2>Classifica finale</h2><div id="finalList" class="list"></div><button class="btn" onclick="home()">Torna alle attività</button></section>
+</div>
+<footer><div class="shell">Tesori della Bibbia · Progetto indipendente a scopo educativo. I riferimenti biblici sono indicati per consentire la consultazione delle Scritture.</div></footer>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,collection,doc,setDoc,getDoc,updateDoc,onSnapshot,runTransaction,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "INSERISCI_API_KEY",
+  authDomain: "INSERISCI_PROJECT_ID.firebaseapp.com",
+  projectId: "INSERISCI_PROJECT_ID",
+  storageBucket: "INSERISCI_PROJECT_ID.appspot.com",
+  messagingSenderId: "INSERISCI_MESSAGING_SENDER_ID",
+  appId: "INSERISCI_APP_ID"
+};
+let db=null,fbReady=false;
+try{if(firebaseConfig.apiKey!=="INSERISCI_API_KEY"){const app=initializeApp(firebaseConfig);db=getFirestore(app);fbReady=true}}catch(e){console.warn(e)}
+const bank=[
+{t:"quiz",d:"easy",q:"Chi costruì un’arca per sopravvivere al Diluvio?",a:["Mosè","Noè","Abraamo","Davide"],c:1,e:"Genesi 6:13-22 racconta che Noè costruì l’arca seguendo le istruzioni di Dio."},
+{t:"quiz",d:"easy",q:"Chi sconfisse Golia?",a:["Salomone","Sansone","Davide","Gionatan"],c:2,e:"Davide affrontò Golia confidando nell’aiuto di Geova. (1 Samuele 17:45-50)"},
+{t:"quiz",d:"easy",q:"Chi fu inghiottito da un grande pesce?",a:["Giona","Pietro","Elia","Giobbe"],c:0,e:"Giona fu inghiottito da un grande pesce. (Giona 1:17)"},
+{t:"quiz",d:"easy",q:"In quale città nacque Gesù?",a:["Gerusalemme","Nazaret","Betlemme","Cafarnao"],c:2,e:"Gesù nacque a Betlemme. (Matteo 2:1)"},
+{t:"quiz",d:"easy",q:"Chi ricevette i Dieci Comandamenti?",a:["Giosuè","Aronne","Mosè","Samuele"],c:2,e:"Mosè ricevette le parole di Dio sul monte Sinai. (Esodo 20)"},
+{t:"quiz",d:"easy",q:"Quale apostolo rinnegò Gesù tre volte?",a:["Giovanni","Pietro","Tommaso","Andrea"],c:1,e:"Pietro negò di conoscere Gesù. (Luca 22:54-62)"},
+{t:"quiz",d:"easy",q:"Chi fu gettato nella fossa dei leoni?",a:["Daniele","Geremia","Ezechiele","Neemia"],c:0,e:"Geova protesse Daniele nella fossa dei leoni. (Daniele 6:16-23)"},
+{t:"quiz",d:"easy",q:"Quanti apostoli scelse Gesù?",a:["10","12","7","40"],c:1,e:"Gesù scelse dodici apostoli. (Luca 6:13-16)"},
+{t:"quiz",d:"easy",q:"Chi interpretò i sogni del faraone?",a:["Giuseppe","Aronne","Giobbe","Isaia"],c:0,e:"Giuseppe spiegò i sogni del faraone. (Genesi 41)"},
+{t:"quiz",d:"easy",q:"Chi era la madre di Samuele?",a:["Rut","Ester","Anna","Marta"],c:2,e:"Anna pregò per avere un figlio e mantenne la promessa fatta a Geova. (1 Samuele 1)"},
+{t:"quiz",d:"medium",q:"Quale giudice chiese un segno con un vello di lana?",a:["Gedeone","Barac","Iefte","Sansone"],c:0,e:"Gedeone chiese a Geova un segno con il vello. (Giudici 6:36-40)"},
+{t:"quiz",d:"medium",q:"Chi era il padre di Giovanni il Battista?",a:["Simeone","Zaccaria","Giuseppe","Cleopa"],c:1,e:"Zaccaria e sua moglie Elisabetta ebbero Giovanni. (Luca 1:5-13)"},
+{t:"quiz",d:"medium",q:"Quale donna nascose gli esploratori a Gerico?",a:["Debora","Rahab","Abigail","Mical"],c:1,e:"Rahab accolse e nascose gli esploratori israeliti. (Giosuè 2)"},
+{t:"quiz",d:"medium",q:"Chi succedette a Mosè nella guida di Israele?",a:["Caleb","Giosuè","Aronne","Eleazaro"],c:1,e:"Geova incaricò Giosuè di guidare il popolo. (Giosuè 1:1-9)"},
+{t:"quiz",d:"medium",q:"Quale re chiese a Dio sapienza?",a:["Saul","Davide","Salomone","Ezechia"],c:2,e:"Salomone chiese un cuore ubbidiente e sapienza. (1 Re 3:5-12)"},
+{t:"quiz",d:"medium",q:"Chi fu la bisnonna del re Davide?",a:["Rut","Ester","Sara","Rebecca"],c:0,e:"Rut fu antenata di Davide. (Rut 4:13-22)"},
+{t:"quiz",d:"medium",q:"Su quale isola si trovava Giovanni quando ricevette la Rivelazione?",a:["Cipro","Creta","Patmos","Malta"],c:2,e:"Giovanni si trovava sull’isola di Patmos. (Rivelazione 1:9)"},
+{t:"quiz",d:"medium",q:"Chi aiutò Gesù a portare il palo di tortura?",a:["Simone di Cirene","Giuseppe d’Arimatea","Nicodemo","Bartimeo"],c:0,e:"I soldati costrinsero Simone di Cirene a portarlo. (Luca 23:26)"},
+{t:"quiz",d:"hard",q:"Quale profeta vide una valle piena di ossa secche?",a:["Isaia","Ezechiele","Amos","Osea"],c:1,e:"La visione delle ossa secche è in Ezechiele 37."},
+{t:"quiz",d:"hard",q:"Chi era il sommo sacerdote quando il giovane Samuele serviva al santuario?",a:["Eli","Sadoc","Abiatar","Fineas"],c:0,e:"Samuele serviva sotto la supervisione di Eli. (1 Samuele 1–3)"},
+{t:"quiz",d:"hard",q:"Quale re di Giuda fu guarito dopo aver pregato?",a:["Giosia","Ezechia","Acaz","Manasse"],c:1,e:"Geova prolungò la vita di Ezechia. (2 Re 20:1-6)"},
+{t:"quiz",d:"hard",q:"Chi interpretò la scritta sul muro durante il banchetto di Baldassarre?",a:["Esdra","Daniele","Neemia","Mardocheo"],c:1,e:"Daniele interpretò la scritta. (Daniele 5)"},
+{t:"quiz",d:"hard",q:"Quale profeta affrontò i profeti di Baal sul monte Carmelo?",a:["Elia","Eliseo","Michea","Natan"],c:0,e:"Elia sfidò i profeti di Baal sul Carmelo. (1 Re 18)"},
+{t:"quiz",d:"hard",q:"Chi era il fratello di Mosè che parlava al faraone?",a:["Giosuè","Aronne","Caleb","Core"],c:1,e:"Aronne parlò al faraone insieme a Mosè. (Esodo 7:1-2)"},
+{t:"scripture",d:"easy",q:"Dove leggiamo che “Dio è amore”?",a:["Giovanni 3:16","1 Giovanni 4:8","Salmo 23:1","Romani 12:2"],c:1,e:"1 Giovanni 4:8."},
+{t:"scripture",d:"easy",q:"Dove troviamo il consiglio di essere pronti ad ascoltare e lenti a parlare?",a:["Giacomo 1:19","Proverbi 3:5","Matteo 5:9","Salmo 37:4"],c:0,e:"Giacomo 1:19."},
+{t:"scripture",d:"medium",q:"Quale scrittura elenca il frutto dello spirito?",a:["Galati 5:22, 23","Efesini 6:1","Genesi 1:1","Atti 2:4"],c:0,e:"Galati 5:22, 23."},
+{t:"scripture",d:"medium",q:"Dove si trova il consiglio di fare ogni cosa con amore?",a:["1 Corinti 13:4","1 Corinti 16:14","Romani 8:28","Ebrei 11:1"],c:1,e:"1 Corinti 16:14."},
+{t:"scripture",d:"medium",q:"Quale versetto invita a gettare su Dio tutte le preoccupazioni?",a:["1 Pietro 5:7","Matteo 6:1","Salmo 1:1","Filippesi 4:13"],c:0,e:"1 Pietro 5:7."},
+{t:"scripture",d:"hard",q:"Dove si trova l’espressione “la fede è la sicura aspettazione di ciò che si spera”?",a:["Romani 10:17","Ebrei 11:1","Giacomo 2:17","2 Corinti 5:7"],c:1,e:"Ebrei 11:1."},
+{t:"truefalse",d:"easy",q:"Davide era il più giovane dei figli di Iesse.",a:["Vero","Falso"],c:0,e:"Vero. Davide era il più giovane e pascolava le pecore. (1 Samuele 16:11)"},
+{t:"truefalse",d:"easy",q:"Gesù scelse 10 apostoli.",a:["Vero","Falso"],c:1,e:"Falso. Ne scelse dodici. (Luca 6:13)"},
+{t:"truefalse",d:"medium",q:"Rut era una donna moabita.",a:["Vero","Falso"],c:0,e:"Vero. Rut proveniva da Moab. (Rut 1:4)"},
+{t:"truefalse",d:"medium",q:"Il profeta Elia fu inghiottito da un grande pesce.",a:["Vero","Falso"],c:1,e:"Falso. Fu Giona. (Giona 1:17)"},
+{t:"truefalse",d:"hard",q:"Neemia contribuì alla ricostruzione delle mura di Gerusalemme.",a:["Vero","Falso"],c:0,e:"Vero. Neemia guidò i lavori di ricostruzione. (Neemia 2–6)"},
+{t:"truefalse",d:"hard",q:"La lettera ai Romani fu scritta dall’apostolo Pietro.",a:["Vero","Falso"],c:1,e:"Falso. La lettera ai Romani è attribuita a Paolo."},
+{t:"who",d:"easy",q:"Sono stato inghiottito da un grande pesce dopo essere fuggito da un incarico.",a:["Giona","Daniele","Elia","Pietro"],c:0,e:"Giona. (Giona 1:17)"},
+{t:"who",d:"easy",q:"Ho affrontato un gigante con una fionda e alcune pietre.",a:["Saul","Davide","Gionatan","Sansone"],c:1,e:"Davide. (1 Samuele 17)"},
+{t:"who",d:"medium",q:"Mi sentivo insignificante, ma Geova mi aiutò a sconfiggere i madianiti con pochi uomini.",a:["Gedeone","Barac","Iefte","Otniel"],c:0,e:"Gedeone. (Giudici 6–8)"},
+{t:"who",d:"medium",q:"Divenni regina in Persia e rischiai la vita per il mio popolo.",a:["Rut","Ester","Abigail","Vasti"],c:1,e:"Ester. (Libro di Ester)"},
+{t:"who",d:"hard",q:"Fui esiliato a Patmos e ricevetti una rivelazione.",a:["Paolo","Pietro","Giovanni","Giacomo"],c:2,e:"L’apostolo Giovanni. (Rivelazione 1:9)"},
+{t:"order",d:"easy",q:"Quale avvenimento viene per primo?",a:["Davide diventa re","Il Diluvio","Esodo dall’Egitto","Nascita di Gesù"],c:1,e:"Il Diluvio avvenne ai giorni di Noè, molto prima degli altri avvenimenti."},
+{t:"order",d:"medium",q:"Quale sequenza è corretta?",a:["Esodo → Diluvio → Davide","Diluvio → Abraamo → Esodo","Davide → Abraamo → Esodo","Gesù → Esodo → Diluvio"],c:1,e:"In ordine: Diluvio, epoca di Abraamo, Esodo dall’Egitto."},
+{t:"order",d:"hard",q:"Quale evento avvenne per ultimo?",a:["Costruzione del tempio di Salomone","Ritorno dall’esilio babilonese","Regno di Davide","Esodo"],c:1,e:"Il ritorno dall’esilio babilonese avvenne secoli dopo il regno di Davide e la costruzione del tempio."},
+{t:"quiz",d:"easy",q:"Chi fu la moglie di Abraamo?",a:["Sara","Rebecca","Rachele","Lia"],c:0,e:"Sara era la moglie di Abraamo. (Genesi 17:15-17)"},
+{t:"quiz",d:"easy",q:"Chi era il fratello di Mosè?",a:["Aronne","Giosuè","Caleb","Giacobbe"],c:0,e:"Aronne era il fratello maggiore di Mosè. (Esodo 4:14)"},
+{t:"quiz",d:"easy",q:"Quale strumento suonava spesso Davide?",a:["Arpa","Flauto","Tromba","Tamburo"],c:0,e:"Davide suonava l’arpa. (1 Samuele 16:23)"},
+{t:"quiz",d:"easy",q:"Chi fu la prima donna secondo il racconto della Genesi?",a:["Sara","Eva","Rebecca","Lea"],c:1,e:"Eva è presentata come la prima donna. (Genesi 2:21-23)"},
+{t:"quiz",d:"easy",q:"Chi battezzò Gesù?",a:["Giovanni il Battista","Pietro","Paolo","Andrea"],c:0,e:"Gesù fu battezzato da Giovanni. (Matteo 3:13-17)"},
+{t:"quiz",d:"medium",q:"Quale re costruì il primo tempio a Gerusalemme?",a:["Davide","Salomone","Saul","Ezechia"],c:1,e:"Salomone costruì il tempio a Gerusalemme. (1 Re 6)"},
+{t:"quiz",d:"medium",q:"Chi era la sorella di Mosè?",a:["Miriam","Debora","Abigail","Ester"],c:0,e:"Miriam era la sorella di Mosè e Aronne. (Esodo 15:20)"},
+{t:"quiz",d:"medium",q:"Quale discepolo era conosciuto come il gemello?",a:["Tommaso","Filippo","Matteo","Bartolomeo"],c:0,e:"Tommaso era chiamato Didimo, cioè Gemello. (Giovanni 11:16)"},
+{t:"quiz",d:"medium",q:"Chi era il padre di Isacco?",a:["Giacobbe","Abraamo","Ismaele","Lot"],c:1,e:"Isacco era figlio di Abraamo e Sara. (Genesi 21:1-3)"},
+{t:"quiz",d:"medium",q:"Quale donna divenne moglie di Isacco?",a:["Rebecca","Rachele","Lea","Tamar"],c:0,e:"Rebecca divenne moglie di Isacco. (Genesi 24)"},
+{t:"quiz",d:"medium",q:"Chi fu scelto per sostituire Giuda Iscariota tra gli apostoli?",a:["Mattia","Barnaba","Sila","Stefano"],c:0,e:"Mattia fu scelto dopo la preghiera e il sorteggio. (Atti 1:23-26)"},
+{t:"quiz",d:"medium",q:"Quale profeta fu discepolo e successore di Elia?",a:["Eliseo","Isaia","Geremia","Osea"],c:0,e:"Eliseo ricevette il mantello di Elia. (2 Re 2:9-15)"},
+{t:"quiz",d:"hard",q:"Quale re riformò il culto dopo il ritrovamento del libro della Legge?",a:["Giosia","Acab","Roboamo","Manasse"],c:0,e:"Il re Giosia promosse importanti riforme. (2 Re 22–23)"},
+{t:"quiz",d:"hard",q:"Chi era il padre di Matusalemme?",a:["Enoc","Lamec","Noè","Iared"],c:0,e:"Enoc generò Matusalemme. (Genesi 5:21)"},
+{t:"quiz",d:"hard",q:"Quale profeta sposò Gomer?",a:["Osea","Amos","Gioele","Michea"],c:0,e:"Osea sposò Gomer, come indicato in Osea 1:2-3."},
+{t:"quiz",d:"hard",q:"Chi accompagnò Paolo e Barnaba nel primo tratto del loro viaggio missionario?",a:["Giovanni Marco","Timoteo","Tito","Luca"],c:0,e:"Giovanni Marco li accompagnò inizialmente. (Atti 13:5, 13)"},
+{t:"truefalse",d:"easy",q:"Marta e Maria erano sorelle di Lazzaro.",a:["Vero","Falso"],c:0,e:"Vero. (Giovanni 11:1-3)"},
+{t:"truefalse",d:"easy",q:"Mosè guidò gli israeliti fuori dall’Egitto.",a:["Vero","Falso"],c:0,e:"Vero. Il racconto dell’Esodo descrive la liberazione dall’Egitto."},
+{t:"truefalse",d:"medium",q:"Il profeta Eliseo ricevette una doppia porzione dello spirito di Elia.",a:["Vero","Falso"],c:0,e:"Vero. Eliseo chiese una doppia porzione. (2 Re 2:9-12)"},
+{t:"truefalse",d:"medium",q:"L’apostolo Paolo era originario di Tarso.",a:["Vero","Falso"],c:0,e:"Vero. Paolo era di Tarso in Cilicia. (Atti 21:39)"},
+{t:"truefalse",d:"hard",q:"Il libro di Atti termina raccontando la morte di Paolo.",a:["Vero","Falso"],c:1,e:"Falso. Atti termina descrivendo Paolo mentre predica a Roma. (Atti 28:30, 31)"},
+{t:"truefalse",d:"hard",q:"Il profeta Amos era un allevatore e coltivatore di sicomori.",a:["Vero","Falso"],c:0,e:"Vero. (Amos 7:14)"},
+{t:"scripture",d:"easy",q:"Dove si trova il famoso Salmo che inizia con “Geova è il mio Pastore”?",a:["Salmo 23","Salmo 1","Salmo 91","Salmo 119"],c:0,e:"Salmo 23:1."},
+{t:"scripture",d:"medium",q:"Quale scrittura parla dell’armatura completa di Dio?",a:["Efesini 6:11-17","Romani 12:1","1 Corinti 10:13","Colossesi 3:15"],c:0,e:"Efesini 6:11-17."},
+{t:"scripture",d:"medium",q:"Dove si trova il consiglio di non farsi vincere dal male, ma vincere il male con il bene?",a:["Romani 12:21","Matteo 7:7","Giacomo 1:5","1 Pietro 3:8"],c:0,e:"Romani 12:21."},
+{t:"scripture",d:"hard",q:"Quale passo dice che c’è un tempo per ogni attività sotto i cieli?",a:["Ecclesiaste 3:1","Proverbi 1:7","Isaia 40:31","Salmo 46:10"],c:0,e:"Ecclesiaste 3:1."},
+{t:"who",d:"easy",q:"Chi sono? Ero un pastorello e fui scelto per diventare re d’Israele.",a:["Davide","Saul","Salomone","Giosia"],c:0,e:"Davide. (1 Samuele 16:11-13)"},
+{t:"who",d:"medium",q:"Chi sono? Interpretai sogni in prigione e poi quelli del faraone.",a:["Daniele","Giuseppe","Neemia","Mardocheo"],c:1,e:"Giuseppe. (Genesi 40–41)"},
+{t:"who",d:"medium",q:"Chi sono? Ero una regina che visitò Salomone per metterlo alla prova con domande difficili.",a:["Regina di Saba","Ester","Vasti","Atalia"],c:0,e:"La regina di Saba. (1 Re 10:1-13)"},
+{t:"who",d:"hard",q:"Chi sono? Ero un profeta che rimproverò Davide dopo il suo peccato con Betsabea.",a:["Natan","Gad","Elia","Samuele"],c:0,e:"Il profeta Natan. (2 Samuele 12:1-7)"},
+{t:"order",d:"easy",q:"Quale avvenimento viene per primo?",a:["Nascita di Gesù","Creazione di Adamo","Pentecoste","Viaggi di Paolo"],c:1,e:"La creazione dell’uomo è narrata in Genesi, all’inizio della Bibbia."},
+{t:"order",d:"medium",q:"Quale sequenza segue l’ordine storico?",a:["Mosè → Giosuè → Davide","Davide → Mosè → Giosuè","Giosuè → Davide → Mosè","Mosè → Davide → Giosuè"],c:0,e:"Giosuè succedette a Mosè; Davide visse molto più tardi."},
+{t:"order",d:"hard",q:"Quale evento è collocato più vicino al periodo dei primi cristiani?",a:["Costruzione dell’arca","Regno di Davide","Ricostruzione delle mura sotto Neemia","Ministero di Gesù"],c:3,e:"Il ministero di Gesù precede immediatamente la nascita della congregazione cristiana."}
+
+];
+const peopleHints=[
+{q:"Chi sono? Ho mostrato lealtà a mia suocera e dissi che il suo popolo sarebbe stato il mio popolo.",a:["Rut","Ester","Debora","Marta"],c:0,e:"Rut. (Rut 1:16)"},
+{q:"Chi sono? La mia forza era straordinaria e la mia storia si trova nel libro dei Giudici.",a:["Gedeone","Sansone","Samuele","Iefte"],c:1,e:"Sansone. (Giudici 13–16)"},
+{q:"Chi sono? Fin da piccolo conoscevo gli scritti sacri e collaborai con l’apostolo Paolo.",a:["Tito","Timoteo","Luca","Marco"],c:1,e:"Timoteo. (2 Timoteo 3:14, 15)"},
+{q:"Chi sono? Fui venduto dai miei fratelli e in Egitto interpretai i sogni del faraone.",a:["Giuseppe","Beniamino","Mosè","Aronne"],c:0,e:"Giuseppe. (Genesi 37–41)"},
+{q:"Chi sono? Ero una profetessa e giudicavo Israele sotto una palma.",a:["Miriam","Debora","Anna","Abigail"],c:1,e:"Debora. (Giudici 4:4, 5)"},
+{q:"Chi sono? Ero un coppiere e chiesi al re il permesso di ricostruire Gerusalemme.",a:["Esdra","Neemia","Zorobabele","Mardocheo"],c:1,e:"Neemia. (Neemia 2)"},
+{q:"Chi sono? Ero un medico e accompagnai Paolo in alcuni viaggi.",a:["Luca","Marco","Barnaba","Sila"],c:0,e:"Luca. (Colossesi 4:14)"},
+{q:"Chi sono? Mi nascosi tra i bagagli quando fui presentato come re.",a:["Davide","Saul","Salomone","Erode"],c:1,e:"Saul. (1 Samuele 10:20-24)"}
+];
+const labels={quiz:"Quiz biblico",who:"Chi sono?",truefalse:"Vero o falso",scripture:"Trova la Scrittura",order:"Metti in ordine",duel:"Duello biblico"};
+let mode="quiz",questions=[],qi=0,score=0,seconds=20,tick=null,answered=false,roomId=null,roomUnsub=null,playerId=Math.random().toString(36).slice(2,10),nick="Giocatore",host=false,roomData=null,answerSent=false;
+const $=id=>document.getElementById(id);
+window.setup=(m)=>{mode=m;["home","game","lobby","results"].forEach(x=>$(x).classList.add("hidden"));$("setup").classList.remove("hidden");$("setup").classList.add("active");$("modeTitle").textContent=labels[m];$("modeDesc").textContent=m==="duel"?"Sfida testa a testa: la stanza avvia una serie di domande rapide.":"Scegli numero di domande, difficoltà e modalità di gioco.";};
+window.home=()=>{clearInterval(tick);if(roomUnsub)roomUnsub();["setup","lobby","game","results"].forEach(x=>{$(x).classList.remove("active");$(x).classList.add("hidden")});$("home").classList.remove("hidden");roomId=null;roomData=null;};
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function makeQuestions(){let pool=bank.filter(x=>mode==="duel"?["quiz","who","truefalse"].includes(x.t):mode==="who"?x.t==="who":mode==="truefalse"?x.t==="truefalse":mode==="scripture"?x.t==="scripture":mode==="order"?x.t==="order":x.t==="quiz");let d=$("difficulty").value;if(d!=="all")pool=pool.filter(x=>x.d===d);if(!pool.length)pool=bank.filter(x=>x.t==="quiz");let count=+$("amount").value;let out=[];while(out.length<count){let shuffled=shuffle(pool);for(const q of shuffled){if(out.length>=count)break;out.push(q)}}return out.map(q=>({...q}));}
+window.begin=async()=>{nick=$("nickname").value.trim()||"Giocatore";seconds=+$("seconds").value;if($("playMode").value==="solo"){questions=makeQuestions();qi=0;score=0;showSolo();return}if(!fbReady){alert("Per il multiplayer online serve configurare Firebase. Apri il file ISTRUZIONI incluso nello ZIP. Puoi intanto provare Gioca da solo.");return}let code=$("joinCode").value.trim().toUpperCase();if(code){await joinRoom(code);return}await createRoom();};
+function showSolo(){$("setup").classList.add("hidden");$("setup").classList.remove("active");$("game").classList.remove("hidden");$("game").classList.add("active");renderQuestion(questions[qi],qi+1,questions.length)}
+function renderQuestion(q,n,total){answered=false;$("gameMode").textContent=labels[mode];$("qCount").textContent=`Domanda ${n}/${total}`;$("bar").style.width=((n-1)/total*100)+"%";$("question").textContent=q.q;$("feedback").classList.remove("show");$("nextBtn").disabled=true;$("nextBtn").textContent=n===total?"Risultati":"Continua";$("liveScore").textContent="Punteggio: "+score;let box=$("answers");box.innerHTML="";q.a.forEach((v,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=v;b.onclick=()=>soloAnswer(i,q);box.appendChild(b)});startTimer();}
+function startTimer(){clearInterval(tick);let left=seconds;$("timerLabel").textContent="Tempo: "+left+"s";tick=setInterval(()=>{left--;$("timerLabel").textContent="Tempo: "+left+"s";if(left<=0){clearInterval(tick);if(!answered)soloAnswer(-1,questions[qi])}},1000)}
+function soloAnswer(i,q){if(answered)return;answered=true;clearInterval(tick);[...$("answers").children].forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add("correct");if(j===i&&i!==q.c)b.classList.add("wrong")});if(i===q.c)score++;$("feedback").textContent=(i===q.c?"Corretto! ":"Risposta corretta: "+q.a[q.c]+". ")+q.e;$("feedback").classList.add("show");$("liveScore").textContent="Punteggio: "+score;$("nextBtn").disabled=false;}
+window.soloNext=()=>{qi++;if(qi>=questions.length){showResults([{nick,score}]);return}renderQuestion(questions[qi],qi+1,questions.length)};
+function showResults(rows){clearInterval(tick);$("game").classList.add("hidden");$("game").classList.remove("active");$("results").classList.remove("hidden");$("results").classList.add("active");$("finalList").innerHTML="";rows.sort((a,b)=>b.score-a.score).forEach((p,i)=>{let d=document.createElement("div");d.className="player";d.innerHTML=`<strong>${i+1}. ${escapeHtml(p.nick)}</strong><span>${p.score} punti</span>`;$("finalList").appendChild(d)})}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function createRoom(){questions=makeQuestions();roomId=Math.random().toString(36).slice(2,8).toUpperCase();host=true;const ref=doc(db,"rooms",roomId);roomData={status:"lobby",host:playerId,mode,seconds,questions,questionIndex:0,answers:{},scores:{[playerId]:0},players:{[playerId]:nick},createdAt:serverTimestamp()};await setDoc(ref,roomData);showLobby();listenRoom();}
+async function joinRoom(code){const ref=doc(db,"rooms",code);const snap=await getDoc(ref);if(!snap.exists()){alert("Non esiste una stanza con questo codice.");return}roomId=code;host=false;roomData=snap.data();await updateDoc(ref,{[`players.${playerId}`]:nick,[`scores.${playerId}`]:0});showLobby();listenRoom();}
+function showLobby(){$("setup").classList.add("hidden");$("setup").classList.remove("active");$("lobby").classList.remove("hidden");$("lobby").classList.add("active");$("roomCode").textContent=roomId;$("hostStart").classList.toggle("hidden",!host);$("lobbyStatus").textContent=host?"Quando tutti sono entrati, avvia la partita.":"Sei nella stanza. Attendi che l’organizzatore avvii la partita."}
+function listenRoom(){roomUnsub=onSnapshot(doc(db,"rooms",roomId),snap=>{if(!snap.exists())return;roomData=snap.data();renderPlayers();if(roomData.status==="playing"&&$("game").classList.contains("hidden")){mode=roomData.mode;questions=roomData.questions;qi=roomData.questionIndex;seconds=roomData.seconds;$("lobby").classList.add("hidden");$("lobby").classList.remove("active");$("game").classList.remove("hidden");$("game").classList.add("active");renderOnlineQuestion()}else if(roomData.status==="playing"&&roomData.questionIndex!==qi){qi=roomData.questionIndex;renderOnlineQuestion()}else if(roomData.status==="finished"){showResults(Object.entries(roomData.scores||{}).map(([id,s])=>({nick:roomData.players?.[id]||"Giocatore",score:s})))}})}
+function renderPlayers(){let p=roomData.players||{};$("players").innerHTML="";Object.entries(p).forEach(([id,n])=>{let d=document.createElement("div");d.className="player";d.innerHTML=`<span>${escapeHtml(n)} ${id===roomData.host?"(organizzatore)":""}</span><span>Pronto</span>`;$("players").appendChild(d)});$("lobbyStatus").textContent=Object.keys(p).length+" partecipanti nella stanza."}
+window.copyCode=()=>navigator.clipboard?.writeText(roomId||"");
+window.hostStart=async()=>{if(!host||!roomData)return;await updateDoc(doc(db,"rooms",roomId),{status:"playing",questionIndex:0,startedAt:serverTimestamp()})};
+function renderOnlineQuestion(){const q=questions[qi];if(!q)return;$("gameMode").textContent=labels[mode];$("qCount").textContent=`Domanda ${qi+1}/${questions.length}`;$("bar").style.width=(qi/questions.length*100)+"%";$("question").textContent=q.q;$("feedback").classList.remove("show");$("nextBtn").disabled=true;$("nextBtn").textContent=host?"Prossima domanda":"Attendi gli altri";$("nextBtn").classList.toggle("hidden",!host);$("timerLabel").textContent="Rispondi entro "+seconds+" secondi";$("liveScore").textContent="Multiplayer · "+Object.keys(roomData.players||{}).length+" giocatori";let box=$("answers");box.innerHTML="";q.a.forEach((v,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=v;b.onclick=()=>onlineAnswer(i);box.appendChild(b)});answerSent=false;$("nextBtn").disabled=true;}
+async function onlineAnswer(i){if(answerSent)return;answerSent=true;[...$("answers").children].forEach((b,j)=>{b.disabled=true});const q=questions[qi];await runTransaction(db,async tx=>{let ref=doc(db,"rooms",roomId),snap=await tx.get(ref);if(!snap.exists())return;let data=snap.data(),answers=data.answers||{},scores=data.scores||{};if(answers[playerId+"_"+qi]!==undefined)return;answers[playerId+"_"+qi]=i;scores[playerId]=(scores[playerId]||0)+(i===q.c?1:0);tx.update(ref,{answers,scores})});$("feedback").textContent="Risposta registrata. Attendi gli altri partecipanti.";$("feedback").classList.add("show");if(host){$("nextBtn").disabled=false;$("nextBtn").textContent=qi===questions.length-1?"Termina partita":"Prossima domanda";}}
+window.nextOnline=async()=>{if(!host)return;let next=qi+1;if(next>=questions.length){await updateDoc(doc(db,"rooms",roomId),{status:"finished"});return}await updateDoc(doc(db,"rooms",roomId),{questionIndex:next})};
+window.advance=()=>{if(roomId){if(host)nextOnline()}else soloNext()};
+window.leaveRoom=()=>home();
+</script></body></html>

@@ -1,0 +1,58 @@
+TESORI DELLA BIBBIA — VERSIONE MULTIPLAYER
+==========================================
+
+FILE
+- index.html: sito e giochi.
+- ISTRUZIONI.txt: questa guida.
+
+MODALITÀ DISPONIBILI
+- Quiz biblico
+- Chi sono?
+- Vero o falso
+- Trova la Scrittura
+- Metti in ordine
+- Duello biblico
+
+La banca iniziale contiene oltre 75 domande/affermazioni in tre livelli (facile, medio, difficile), distribuite tra le modalità.
+Le domande vengono mescolate a ogni partita; se si chiedono più domande di
+quelle presenti per una modalità, la selezione può ripetere alcune domande.
+La banca può essere ampliata aggiungendo elementi all'array `bank` in index.html.
+
+GIOCO SINGOLO
+Apri index.html tramite un piccolo server web locale o pubblicalo su GitHub Pages.
+Il gioco singolo non richiede Firebase.
+
+MULTIPLAYER ONLINE: CONFIGURAZIONE NECESSARIA
+Il multiplayer usa Firebase Firestore per sincronizzare stanze, partecipanti,
+domande e punteggi fra dispositivi diversi. Per attivarlo:
+
+1. Vai su https://console.firebase.google.com/ e crea un progetto.
+2. Aggiungi un'app Web al progetto Firebase.
+3. Copia la configurazione dell'app Web.
+4. In index.html trova `const firebaseConfig = { ... }` e sostituisci i valori
+   INSERISCI_API_KEY, INSERISCI_PROJECT_ID, INSERISCI_MESSAGING_SENDER_ID,
+   INSERISCI_APP_ID con i valori del tuo progetto.
+5. Nel progetto Firebase apri Firestore Database e crea il database.
+6. Per una prova iniziale, imposta le regole Firestore come segue. Queste regole
+   sono permissive e NON sono adatte a un sito pubblico definitivo: prima della
+   pubblicazione aperta, vanno sostituite con regole sicure e controlli server-side.
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /rooms/{roomId} {
+      allow read, write: if true;
+    }
+  }
+}
+
+7. Pubblica index.html su GitHub Pages, Netlify o un hosting HTTPS.
+   I moduli Firebase vengono caricati da CDN, quindi è necessaria una connessione.
+8. Apri il sito su più dispositivi: il primo crea una stanza, gli altri
+   inseriscono il codice stanza e il nickname.
+
+NOTA IMPORTANTE
+Questa è una base funzionante da configurare e testare, non un servizio multiplayer
+già ospitato. Prima di usarlo con il pubblico servono regole Firestore robuste,
+validazione lato server, limiti anti-abuso, gestione dei timeout/disconnessioni
+e una logica di avanzamento sincronizzata più completa. Non inserire dati personali.
